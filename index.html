@@ -1,0 +1,215 @@
+
+
+<!DOCTYPE html>
+
+<html lang="it">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#000000">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="apple-touch-icon" href="icon.png">
+
+<title>Auto Cairoli</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: #000;
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  text-align: center;
+
+}
+
+header {
+
+  padding: 35px 20px;
+
+}
+
+.logo {
+
+  font-size: 32px;
+
+  font-weight: bold;
+
+  border-top: 5px solid #39b9ed;
+
+  border-bottom: 5px solid #999;
+
+  padding: 10px 0;
+
+}
+
+.subtitle {
+
+  color: #39b9ed;
+
+  font-size: 19px;
+
+  margin-top: 10px;
+
+}
+
+main {
+
+  max-width: 500px;
+
+  margin: auto;
+
+  padding: 20px;
+
+}
+
+h2 { font-size: 24px; }
+
+p {
+
+  color: #bbb;
+
+  line-height: 1.6;
+
+}
+
+.btn {
+
+  display: block;
+
+  background: #151515;
+
+  color: white;
+
+  border: 1px solid #39b9ed;
+
+  border-radius: 12px;
+
+  padding: 20px;
+
+  margin: 15px 0;
+
+  text-decoration: none;
+
+  font-weight: bold;
+
+  font-size: 17px;
+
+}
+
+.primary {
+
+  background: #39b9ed;
+
+  color: black;
+
+}
+
+footer {
+
+  color: #999;
+
+  font-size: 13px;
+
+  padding: 30px 10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">AUTO CAIROLI</div>
+
+<div class="subtitle">Usato Garantito</div>
+
+</header>
+
+<main>
+
+<h2>Benvenuto in Auto Cairoli</h2>
+
+<p>La tua prossima auto ti aspetta.</p>
+
+<a class="btn primary" href="https://autocairoli.it/">
+
+🚘 VETTURE IN VENDITA
+
+</a>
+
+<a class="btn" href="mailto:vendite@autocairoli.it?subject=Richiesta%20finanziamento">
+
+💳 FINANZIAMENTI PERSONALIZZATI
+
+</a>
+
+<a class="btn" href="mailto:vendite@autocairoli.it?subject=Informazioni%20garanzia">
+
+🛡️ GARANZIE DA 12 A 48 MESI
+
+</a>
+
+<a class="btn" href="mailto:vendite@autocairoli.it?subject=Valutazione%20permuta">
+
+🔄 VALUTA LA TUA PERMUTA
+
+</a>
+
+<a class="btn" href="mailto:vendite@autocairoli.it">
+
+✉️ CONTATTACI
+
+</a>
+
+<a class="btn" href="https://autocairoli.it/">
+
+🌐 VISITA IL NOSTRO SITO
+
+</a>
+
+</main>
+
+<footer>
+
+Auto Cairoli - Usato Garantito<br>
+
+www.autocairoli.it
+
+</footer>
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+  navigator.serviceWorker.register('./sw.js')
+
+  .catch(console.error);
+
+}
+
+</script>
+
+</body>
+
+</html>
