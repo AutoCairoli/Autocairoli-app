@@ -541,7 +541,23 @@ navigator.serviceWorker.register('./sw.js')
 }
 
 </script>
+<script>
 
+document.querySelectorAll('a[href]').forEach(a => {
+
+  if (a.hostname === 'autocairoli.it') {
+
+    const url = new URL(a.href);
+
+    url.hostname = 'www.autocairoli.it';
+
+    a.href = url.href;
+
+  }
+
+});
+
+</script>
 </body>
 
 </html>
