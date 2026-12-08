@@ -557,6 +557,58 @@ document.querySelectorAll('a[href]').forEach(a => {
 
 });
 
+</script><script>
+(function(){
+  if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+
+  let installPrompt;
+
+  const box = document.createElement('div');
+  box.style.cssText = 'margin:20px auto;padding:18px;width:90%;max-width:500px;box-sizing:border-box;background:#151515;border:1px solid #39a9ed;border-radius:16px;text-align:center;color:white;';
+
+  box.innerHTML = `
+    <strong style="font-size:20px">
+      Portaci sempre con te
+    </strong>
+    <p style="color:#aaa;font-size:15px">
+      Installa gratuitamente la nostra app
+    </p>
+    <button id="installApp" style="background:#39a9ed;color:black;border:0;border-radius:10px;padding:15px;width:100%;font-size:18px;font-weight:bold;cursor:pointer">
+      📲 INSTALLA L'APP
+    </button>
+    <p style="font-size:12px;color:#aaa">
+      Gratis - Nessuna registrazione
+    </p>
+  `;
+
+  const header = document.querySelector('header');
+
+  if(header){
+    header.after(box);
+  }else{
+    document.body.prepend(box);
+  }
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    installPrompt = e;
+  });
+
+  document.getElementById('installApp').onclick = async function(){
+    if(installPrompt){
+      await installPrompt.prompt();
+      const result = await installPrompt.userChoice;
+      if(result.outcome === 'accepted') box.remove();
+      installPrompt = null;
+    }else if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
+      alert("Apri l'app in Safari, premi Condividi e seleziona Aggiungi alla schermata Home.");
+    }else{
+      alert("Apri il menu del browser e seleziona Installa app oppure Aggiungi alla schermata Home.");
+    }
+  };
+
+  window.addEventListener('appinstalled', () => box.remove());
+})();
 </script>
 </body>
 
