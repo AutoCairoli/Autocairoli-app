@@ -610,6 +610,30 @@ document.querySelectorAll('a[href]').forEach(a => {
   window.addEventListener('appinstalled', () => box.remove());
 })();
 </script>
+
+<script>
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+  document.getElementById('installApp').onclick = function() {
+    const panel = document.createElement('div');
+    panel.style.cssText = 'position:fixed;inset:0;background:#000c;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
+    panel.innerHTML = `
+      <div style="background:#151515;border:2px solid #35a9e5;border-radius:22px;padding:24px;width:100%;max-width:380px;color:white;text-align:center;">
+        <h2 style="color:#35a9e5;">Installa Auto Cairoli</h2>
+        <p>La nostra app sempre con te!</p>
+        <div style="text-align:left;line-height:1.8;">
+          <p>1. Apri questa pagina in Safari.</p>
+          <p>2. Premi Condividi ⬆️</p>
+          <p>3. Seleziona ➕ Aggiungi alla schermata Home.</p>
+          <p>4. Premi Aggiungi.</p>
+        </div>
+        <p style="color:#35a9e5;">Gratis • Nessuna registrazione</p>
+        <button onclick="this.parentElement.parentElement.remove()" style="background:#35a9e5;color:black;border:0;border-radius:12px;padding:16px;width:100%;font-size:18px;font-weight:bold;">HO CAPITO</button>
+      </div>`;
+    document.body.appendChild(panel);
+  };
+}
+</script>
+
 </body>
 
 </html>
